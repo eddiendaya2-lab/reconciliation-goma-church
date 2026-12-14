@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Communauté Grâce &amp; Vie — Portail Sécurisé &amp; Dashboards</title>
+  <link rel="stylesheet" href="espace.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Barre latérale gauche -->
+    <aside class="sidebar" id="sidebar" aria-label="Navigation principale">
+      <div class="sidebar-header">
+        <a href="index.html" class="brand">
+          <span class="brand-logo" aria-hidden="true">GV</span>
+          <span>
+            <strong>Grâce &amp; Vie</strong>
+            <small>Portail &amp; Matricules</small>
+          </span>
+        </a>
+        <button type="button" class="icon-btn mobile-only" id="close-sidebar" aria-label="Fermer le menu">&times;</button>
+      </div>
+
+      <div class="sidebar-section">
+        <span class="nav-group-title">Accueil &amp; Fidèles</span>
+        <button type="button" class="nav-item active" data-nav="accueil">
+          <span>Accueil &amp; Cultes</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="membre">
+          <span>Mon Espace Membre</span>
+          <span class="nav-lock" id="lock-badge-membre">Privé</span>
+        </button>
+      </div>
+
+      <div class="sidebar-section">
+        <span class="nav-group-title">Dashboards Départements</span>
+        <div id="sidebar-dept-nav" class="dept-nav-list"></div>
+      </div>
+
+      <div class="sidebar-section">
+        <span class="nav-group-title">Direction &amp; Finances</span>
+        <button type="button" class="nav-item" data-nav="pasteur">
+          <span>Collège Pastoral (Admin)</span>
+          <span class="nav-lock" id="lock-badge-pasteur">Privé</span>
+        </button>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="session-box" id="session-status-box">
+          <small class="muted">Session active</small>
+          <strong id="session-user-label">Visiteur public</strong>
+          <small class="mono" id="session-matricule-label">Aucun matricule</small>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm btn-block" id="logout-all-btn">Déconnexion</button>
+      </div>
+    </aside>
+
+    <!-- Zone principale -->
+    <div class="content-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn mobile-only" id="open-sidebar" aria-label="Ouvrir le menu">☰</button>
+          <div>
+            <h1 id="page-title">Accueil &amp; Vie de la Communauté</h1>
+            <p class="subtitle" id="page-subtitle">Informations publiques, matricules et accès sécurisé aux espaces</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button type="button" class="btn btn-outline btn-sm" id="theme-toggle-btn" aria-label="Basculer entre mode clair et mode sombre">
+            Mode sombre
+          </button>
+          <a href="index.html" class="btn btn-ghost btn-sm">Page Vitrine</a>
+        </div>
+      </header>
+
+      <main class="main-container">
+        <!-- ==================== 1. ACCUEIL PUBLIC ==================== -->
+        <section id="view-accueil" class="view-panel active">
+          <div class="hero-banner">
+            <div>
+              <span class="tag">Communauté Grâce &amp; Vie</span>
+              <h2>Bienvenue sur le portail communautaire</h2>
+              <p>
+                Chaque membre, responsable de département et membre du Collège Pastoral dispose
+                d'un <strong>matricule unique (GV-2026-XXX)</strong> pour accéder à son espace
+                en toute confidentialité.
+              </p>
+              <div class="hero-actions">
+                <button type="button" class="btn btn-gold" data-nav="membre">Connexion Espace Membre</button>
+                <button type="button" class="btn btn-light" data-nav="pasteur">Accès Collège Pastoral</button>
+              </div>
+            </div>
+            <div class="info-box-dark">
+              <small class="gold-text">Dimanche prochain</small>
+              <h3>Cultes Dominicals</h3>
+              <p>08h30 &amp; 10h30 • Sanctuaire Central</p>
+              <hr />
+              <p class="small-note">Mercredi 17h30 : Soirée de prière</p>
+              <p class="small-note">Samedi 15h00 : Jeunesse &amp; groupes</p>
+            </div>
+          </div>
+
+          <div class="grid-2 mt-24">
+            <article class="card">
+              <h3>Annonces récentes</h3>
+              <div id="public-announcements" class="stack-list"></div>
+            </article>
+
+            <article class="card">
+              <h3>Comment fonctionne l'immatriculation ?</h3>
+              <ul class="bullet-list">
+                <li><strong>Matricule unique :</strong> attribué à chaque membre (ex. : <code>GV-2026-001</code>).</li>
+                <li><strong>Confidentialité des données :</strong> un membre ne voit que ses propres notes, prières et inscriptions.</li>
+                <li><strong>Départements protégés :</strong> chaque président possède un accès privé à son département.</li>
+                <li><strong>Collège Pastoral :</strong> supervise l'ensemble, valide les rapports, gère les finances et inspecte chaque département.</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- ==================== 2. ESPACE MEMBRE SÉCURISÉ ==================== -->
+        <section id="view-membre" class="view-panel">
+          <!-- Écran de connexion membre -->
+          <div id="member-login-gate" class="auth-card-wrap">
+            <div class="card auth-card">
+              <span class="tag">Authentification Membre</span>
+              <h2>Connexion à Mon Espace Membre</h2>
+              <p class="muted">
+                Saisis ton matricule et ton mot de passe personnel. Tes informations privées restent strictement isolées.
+              </p>
+
+              <form id="member-login-form" class="mt-12">
+                <label for="member-login-matricule">Matricule</label>
+                <input type="text" id="member-login-matricule" autocomplete="username" required placeholder="Ex. : GV-2026-001" />
+
+                <label for="member-login-password">Mot de passe</label>
+                <input type="password" id="member-login-password" autocomplete="current-password" required placeholder="••••••••" />
+
+                <button type="submit" class="btn btn-primary btn-block">Se connecter à mon espace</button>
+              </form>
+              <p id="member-login-error" class="error-text"></p>
+
+              <details class="mt-12">
+                <summary class="muted">Mot de passe oublié ? Demander une réinitialisation</summary>
+                <form id="forgot-password-form" class="mt-12">
+                  <label for="forgot-matricule">Votre matricule</label>
+                  <input type="text" id="forgot-matricule" required placeholder="Ex. : GV-2026-001" />
+
+                  <label for="forgot-contact">E-mail ou téléphone enregistré</label>
+                  <input type="text" id="forgot-contact" required placeholder="exemple@domaine.com ou +243..." />
+
+                  <button type="submit" class="btn btn-outline btn-sm btn-block mt-12">
+                    Envoyer la demande au Collège Pastoral
+                  </button>
+                </form>
+                <p id="forgot-password-feedback" class="success-text"></p>
+              </details>
+
+              <div class="demo-credentials">
+                <strong>Comptes de démonstration (isolation vérifiable) :</strong>
+                <div class="demo-row">
+                  <span>Sarah Kalonji • <code>GV-2026-001</code> / <code>pass123</code></span>
+                  <button type="button" class="btn btn-ghost btn-xs fill-demo" data-mat="GV-2026-001" data-pass="pass123" data-target="member">Remplir</button>
+                </div>
+                <div class="demo-row">
+                  <span>Marc Ilunga • <code>GV-2026-002</code> / <code>pass123</code></span>
+                  <button type="button" class="btn btn-ghost btn-xs fill-demo" data-mat="GV-2026-002" data-pass="pass123" data-target="member">Remplir</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contenu privé du membre connecté -->
+          <div id="member-private-dashboard" class="hidden">
+            <div class="panel-header">
+              <div>
+                <span class="tag">Espace personnel sécurisé</span>
+                <h2 id="member-welcome-title">Bonjour</h2>
+                <p class="subtitle">
+                  Matricule : <strong class="mono" id="member-profile-matricule"></strong> •
+                  Téléphone : <span id="member-profile-phone"></span>
+                </p>
+              </div>
+              <div class="header-actions">
+                <button type="button" class="btn btn-primary btn-sm" id="open-prayer-modal-btn">+ Nouvelle prière</button>
+                <button type="button" class="btn btn-outline btn-sm" id="member-logout-btn">Verrouiller mon espace</button>
+              </div>
+            </div>
+
+            <div class="grid-3 mt-16">
+              <article class="card">
+                <h3>Mes départements</h3>
+                <ul id="member-my-depts" class="clean-list"></ul>
+              </article>
+
+              <article class="card">
+                <h3>Mes demandes de prière (privées à mon compte)</h3>
+                <div id="member-my-prayers" class="stack-list"></div>
+              </article>
+
+              <article class="card">
+                <h3>Mes inscriptions aux événements</h3>
+                <div id="member-my-events" class="stack-list"></div>
+                <div class="mt-12">
+                  <label for="member-event-select">S'inscrire à un événement</label>
+                  <div class="inline-form">
+                    <select id="member-event-select" class="select-input">
+                      <option value="Séminaire Famille & Foyers Solides (20 Déc)">Séminaire Famille &amp; Foyers Solides (20 Déc)</option>
+                      <option value="Veillée de Fin d'Année (31 Déc)">Veillée de Fin d'Année (31 Déc)</option>
+                      <option value="Retraite des Leaders & Intercesseurs">Retraite des Leaders &amp; Intercesseurs</option>
+                    </select>
+                    <button type="button" id="member-register-event-btn" class="btn btn-gold btn-sm">Valider</button>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <article class="card mt-20">
+              <div class="card-head-flex">
+                <h3>Mes notes personnelles de culte</h3>
+                <span class="muted">Visibles uniquement avec mon matricule</span>
+              </div>
+              <textarea id="member-notes-textarea" rows="4" placeholder="Écris ici tes notes de prédication et méditations personnelles..."></textarea>
+              <div class="mt-12">
+                <button type="button" id="member-save-notes-btn" class="btn btn-primary btn-sm">Enregistrer mes notes</button>
+                <span id="member-notes-feedback" class="success-inline"></span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ==================== 3. DASHBOARD DÉPARTEMENT SÉCURISÉ ==================== -->
+        <section id="view-departement" class="view-panel">
+          <!-- Connexion privée du président de département (ou accès direct du Collège Pastoral) -->
+          <div id="dept-login-gate" class="auth-card-wrap">
+            <div class="card auth-card">
+              <span class="tag">Accès Privé Département</span>
+              <h2 id="dept-gate-title">Connexion Président de Département</h2>
+              <p class="muted">
+                Seul le responsable autorisé de ce département (ou le Collège Pastoral) peut ouvrir ce tableau de bord.
+              </p>
+
+              <form id="dept-login-form" class="mt-12">
+                <label for="dept-login-matricule">Matricule du responsable</label>
+                <input type="text" id="dept-login-matricule" autocomplete="username" required placeholder="Ex. : GV-2026-003" />
+
+                <label for="dept-login-password">Code / Mot de passe du département</label>
+                <input type="password" id="dept-login-password" autocomplete="current-password" required placeholder="••••••••" />
+
+                <button type="submit" class="btn btn-primary btn-block">Déverrouiller le département</button>
+              </form>
+              <p id="dept-login-error" class="error-text"></p>
+
+              <div class="demo-credentials" id="dept-demo-hint"></div>
+            </div>
+          </div>
+
+          <!-- Contenu du département déverrouillé -->
+          <div id="dept-dashboard-content" class="hidden">
+            <div class="panel-header">
+              <div>
+                <span class="tag" id="dept-access-mode-tag">Espace Département</span>
+                <h2 id="dept-dash-name">Département</h2>
+                <p class="subtitle">
+                  Responsable : <strong id="dept-dash-leader"></strong> (<span class="mono" id="dept-dash-leader-mat"></span>)
+                </p>
+              </div>
+              <div class="header-actions">
+                <button type="button" class="btn btn-ghost btn-sm hidden" id="dept-back-to-pastor-btn">← Retour Collège Pastoral</button>
+                <button type="button" class="btn btn-outline btn-sm" id="dept-lock-btn">Verrouiller département</button>
+              </div>
+            </div>
+
+            <div class="grid-3 mt-16">
+              <article class="card kpi-card">
+                <span class="kpi-label">Membres inscrits</span>
+                <strong class="kpi-value" id="dept-kpi-members">0</strong>
+              </article>
+              <article class="card kpi-card">
+                <span class="kpi-label">Présents dernière séance</span>
+                <strong class="kpi-value" id="dept-kpi-present">0</strong>
+              </article>
+              <article class="card kpi-card">
+                <span class="kpi-label">Caisse départementale</span>
+                <strong class="kpi-value" id="dept-kpi-budget-usd">$0</strong>
+                <small class="muted" id="dept-kpi-budget-fc">0 FC</small>
+              </article>
+            </div>
+
+            <div class="grid-2 mt-20">
+              <article class="card">
+                <h3>Effectif &amp; pointage de présence (avec matricules)</h3>
+                <div id="dept-attendance-list" class="stack-list"></div>
+                <button type="button" id="dept-save-attendance-btn" class="btn btn-primary btn-sm mt-12">Enregistrer les présences</button>
+                <span id="dept-attendance-feedback" class="success-inline"></span>
+              </article>
+
+              <article class="card">
+                <h3>Envoyer un rapport au Collège Pastoral</h3>
+                <form id="dept-report-form">
+                  <label for="dept-report-title">Titre du rapport</label>
+                  <input type="text" id="dept-report-title" required placeholder="Ex. : Rapport hebdomadaire & besoins" />
+
+                  <label for="dept-report-notes">Résumé des activités et besoins</label>
+                  <textarea id="dept-report-notes" rows="4" required placeholder="Décris le déroulement des activités, les effectifs et les besoins..."></textarea>
+
+                  <button type="submit" class="btn btn-gold btn-block">Transmettre le rapport</button>
+                </form>
+                <p id="dept-report-feedback" class="success-text"></p>
+              </article>
+            </div>
+
+            <article class="card mt-20">
+              <h3>Historique des rapports du département</h3>
+              <div id="dept-reports-list" class="stack-list"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ==================== 4. DASHBOARD COLLÈGE PASTORAL (ADMIN) ==================== -->
+        <section id="view-pasteur" class="view-panel">
+          <!-- Connexion Collège Pastoral -->
+          <div id="pastor-login-gate" class="auth-card-wrap">
+            <div class="card auth-card">
+              <span class="tag">Direction Générale</span>
+              <h2>Connexion Collège Pastoral</h2>
+              <p class="muted">
+                Accès réservé au Collège Pastoral pour superviser tous les départements, les rapports, les finances et le registre des matricules.
+              </p>
+
+              <form id="pastor-login-form" class="mt-12">
+                <label for="pastor-login-matricule">Matricule Pastoral / Admin</label>
+                <input type="text" id="pastor-login-matricule" autocomplete="username" required placeholder="Ex. : GV-2026-000" />
+
+                <label for="pastor-login-password">Mot de passe</label>
+                <input type="password" id="pastor-login-password" autocomplete="current-password" required placeholder="••••••••" />
+
+                <button type="submit" class="btn btn-primary btn-block">Ouvrir le dashboard pastoral</button>
+              </form>
+              <p id="pastor-login-error" class="error-text"></p>
+
+              <div class="demo-credentials">
+                <strong>Compte Collège Pastoral :</strong>
+                <div class="demo-row">
+                  <span>Pasteur Principal • <code>GV-2026-000</code> / <code>pasteur2026</code></span>
+                  <button type="button" class="btn btn-ghost btn-xs fill-demo" data-mat="GV-2026-000" data-pass="pasteur2026" data-target="pastor">Remplir</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dashboard Collège Pastoral connecté -->
+          <div id="pastor-dashboard-content" class="hidden">
+            <div class="panel-header">
+              <div>
+                <span class="tag">Supervision Globale</span>
+                <h2>Dashboard du Collège Pastoral</h2>
+                <p class="subtitle">Accès direct à chaque département, validation des rapports, finances et matricules</p>
+              </div>
+              <div class="header-actions">
+                <button type="button" class="btn btn-gold btn-sm" id="open-announcement-modal-btn">+ Nouvelle annonce</button>
+                <button type="button" class="btn btn-outline btn-sm" id="pastor-logout-btn">Verrouiller</button>
+              </div>
+            </div>
+
+            <div class="grid-4 mt-16">
+              <article class="card kpi-card">
+                <span class="kpi-label">Membres immatriculés</span>
+                <strong class="kpi-value" id="pastor-kpi-members">0</strong>
+              </article>
+              <article class="card kpi-card">
+                <span class="kpi-label">Rapports en attente</span>
+                <strong class="kpi-value" id="pastor-kpi-pending">0</strong>
+              </article>
+              <article class="card kpi-card">
+                <span class="kpi-label">Entrées globales</span>
+                <strong class="kpi-value" id="pastor-kpi-in-usd">$0</strong>
+                <small class="muted" id="pastor-kpi-in-fc">0 FC</small>
+              </article>
+              <article class="card kpi-card">
+                <span class="kpi-label">Sorties / Dotations</span>
+                <strong class="kpi-value" id="pastor-kpi-out-usd">$0</strong>
+                <small class="muted" id="pastor-kpi-out-fc">0 FC</small>
+              </article>
+            </div>
+
+            <!-- Validation des nouvelles demandes de compte -->
+            <article class="card mt-20">
+              <h3>Validation des nouvelles demandes de compte</h3>
+              <p class="muted">Examine les demandes soumises depuis la vitrine et attribue un matricule officiel.</p>
+              <div id="pastor-pending-requests" class="mt-12"></div>
+            </article>
+
+            <!-- Publication d'un culte en direct ou d'une prédication -->
+            <article class="card mt-20">
+              <h3>Médiathèque &amp; Culte en Direct</h3>
+              <p class="muted">Publie un lien de culte en direct (YouTube Live) ou ajoute une prédication enregistrée sur la page vitrine.</p>
+              <form id="pastor-media-form" class="mt-12">
+                <label for="media-title">Titre du culte ou de la prédication</label>
+                <input type="text" id="media-title" required placeholder="Ex. : Culte Dominical — La Foi qui Triomphe" />
+
+                <div class="two-col-tight">
+                  <div>
+                    <label for="media-preacher">Prédicateur</label>
+                    <input type="text" id="media-preacher" required placeholder="Ex. : Pasteur Jean Mukendi" />
+                  </div>
+                  <div>
+                    <label for="media-series">Série / Catégorie</label>
+                    <input type="text" id="media-series" placeholder="Ex. : Fondations, Jeunesse..." />
+                  </div>
+                </div>
+
+                <label for="media-url">Lien vidéo (YouTube / YouTube Live)</label>
+                <input type="url" id="media-url" required placeholder="https://www.youtube.com/watch?v=..." />
+
+                <label class="checkbox-row mt-12">
+                  <input type="checkbox" id="media-is-live" />
+                  <span>Définir comme <strong>Culte en direct actuel</strong> en tête de la page d'accueil</span>
+                </label>
+
+                <button type="submit" class="btn btn-gold btn-block mt-12">Publier dans la médiathèque</button>
+              </form>
+              <p id="pastor-media-feedback" class="success-text"></p>
+            </article>
+
+            <!-- Accès direct au dashboard de chaque département -->
+            <article class="card mt-20">
+              <h3>Accès direct aux dashboards des départements</h3>
+              <p class="muted">En tant que Collège Pastoral, tu peux ouvrir et superviser directement le tableau de bord de chaque département.</p>
+              <div id="pastor-dept-cards" class="dept-cards-grid mt-12"></div>
+            </article>
+
+            <!-- Rapports des départements -->
+            <article class="card mt-20">
+              <h3>Rapports soumis par les départements</h3>
+              <div id="pastor-reports-list" class="stack-list"></div>
+            </article>
+
+            <!-- Finances & Trésorerie -->
+            <div class="grid-2 mt-20">
+              <article class="card">
+                <h3>Enregistrer une opération financière</h3>
+                <form id="pastor-finance-form">
+                  <label for="fin-type">Type</label>
+                  <select id="fin-type" class="select-input">
+                    <option value="entree">Entrée (Dîme / Offrande / Don)</option>
+                    <option value="sortie">Sortie / Dotation département</option>
+                  </select>
+
+                  <label for="fin-category">Catégorie</label>
+                  <input type="text" id="fin-category" required placeholder="Ex. : Offrande dominicale, Dotation Chorale" />
+
+                  <label for="fin-dept">Département (optionnel)</label>
+                  <select id="fin-dept" class="select-input"></select>
+
+                  <div class="two-col-tight">
+                    <div>
+                      <label for="fin-amount">Montant</label>
+                      <input type="number" id="fin-amount" step="0.01" min="0.01" required placeholder="150" />
+                    </div>
+                    <div>
+                      <label for="fin-currency">Devise</label>
+                      <select id="fin-currency" class="select-input">
+                        <option value="USD">USD ($)</option>
+                        <option value="FC">FC</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <button type="submit" class="btn btn-primary btn-block">Enregistrer</button>
+                </form>
+                <p id="pastor-finance-feedback" class="success-text"></p>
+              </article>
+
+              <article class="card">
+                <h3>Journal des opérations financières</h3>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Date</th>
+                        <th>Type</th>
+                        <th>Catégorie</th>
+                        <th>Département</th>
+                        <th>Montant</th>
+                      </tr>
+                    </thead>
+                    <tbody id="pastor-finance-tbody"></tbody>
+                  </table>
+                </div>
+              </article>
+            </div>
+
+            <!-- Registre des matricules & Création de membre -->
+            <div class="grid-2 mt-20">
+              <article class="card">
+                <h3>Attribuer un matricule à un nouveau membre</h3>
+                <form id="pastor-add-member-form">
+                  <label for="new-member-name">Nom complet</label>
+                  <input type="text" id="new-member-name" required placeholder="Ex. : Grace Mukendi" />
+
+                  <label for="new-member-phone">Téléphone</label>
+                  <input type="text" id="new-member-phone" required placeholder="+243 970 000 000" />
+
+                  <label for="new-member-dept">Département principal</label>
+                  <select id="new-member-dept" class="select-input"></select>
+
+                  <label for="new-member-password">Mot de passe initial</label>
+                  <input type="text" id="new-member-password" value="pass123" required />
+
+                  <button type="submit" class="btn btn-gold btn-block">Générer le matricule et inscrire</button>
+                </form>
+                <p id="pastor-add-member-feedback" class="success-text"></p>
+              </article>
+
+              <article class="card">
+                <h3>Registre officiel des matricules</h3>
+                <input type="text" id="registry-search" placeholder="Rechercher par nom ou matricule (ex. : GV-2026-001)..." />
+                <div class="table-wrap mt-12">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Matricule</th>
+                        <th>Nom</th>
+                        <th>Départements</th>
+                        <th>Rôle</th>
+                      </tr>
+                    </thead>
+                    <tbody id="pastor-registry-tbody"></tbody>
+                  </table>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modale Demande de prière (Membre) -->
+  <div class="modal-backdrop" id="prayer-modal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="prayer-modal-title">
+      <button type="button" class="modal-close" data-close-modal aria-label="Fermer">&times;</button>
+      <h3 id="prayer-modal-title">Nouvelle demande de prière</h3>
+      <form id="prayer-modal-form">
+        <label for="prayer-modal-text">Sujet de prière</label>
+        <textarea id="prayer-modal-text" rows="4" required placeholder="Écris ton sujet de prière..."></textarea>
+        <button type="submit" class="btn btn-primary btn-block">Enregistrer dans mon espace</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modale Nouvelle annonce (Collège Pastoral) -->
+  <div class="modal-backdrop" id="announcement-modal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="ann-modal-title">
+      <button type="button" class="modal-close" data-close-modal aria-label="Fermer">&times;</button>
+      <h3 id="ann-modal-title">Publier une annonce communautaire</h3>
+      <form id="announcement-modal-form">
+        <label for="ann-modal-title-input">Titre</label>
+        <input type="text" id="ann-modal-title-input" required placeholder="Titre de l'annonce" />
+        <label for="ann-modal-content-input">Contenu</label>
+        <textarea id="ann-modal-content-input" rows="3" required placeholder="Message pour la communauté..."></textarea>
+        <button type="submit" class="btn btn-gold btn-block">Publier</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="espace.js"></script>
+</body>
+</html>

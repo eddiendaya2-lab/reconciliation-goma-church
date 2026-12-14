@@ -1,0 +1,233 @@
+{
+  "nextMemberNum": 10,
+  "membres": [
+    {
+      "id": 1,
+      "matricule": "GV-2026-000",
+      "nom_complet": "Pasteur Jean Mukendi",
+      "email": "pasteur@graceetvie.org",
+      "telephone": "+243 990 000 000",
+      "mot_de_passe": "pasteur2026",
+      "role": "college_pastoral",
+      "statut": "actif",
+      "departements": [
+        "chorale",
+        "jeunesse",
+        "protocole",
+        "intercession"
+      ],
+      "notes_culte": ""
+    },
+    {
+      "id": 2,
+      "matricule": "GV-2026-001",
+      "nom_complet": "Sarah Kalonji",
+      "email": "sarah@graceetvie.org",
+      "telephone": "+243 972 489 379",
+      "mot_de_passe": "pass123",
+      "role": "membre",
+      "statut": "actif",
+      "departements": [
+        "chorale",
+        "intercession"
+      ],
+      "notes_culte": "Jean 15.5 — Demeurer attaché au cep."
+    },
+    {
+      "id": 3,
+      "matricule": "GV-2026-002",
+      "nom_complet": "Marc Ilunga",
+      "email": "marc@graceetvie.org",
+      "telephone": "+243 815 220 114",
+      "mot_de_passe": "pass123",
+      "role": "membre",
+      "statut": "actif",
+      "departements": [
+        "jeunesse"
+      ],
+      "notes_culte": ""
+    },
+    {
+      "id": 4,
+      "matricule": "GV-2026-003",
+      "nom_complet": "Patrick Mwamba",
+      "email": "patrick@graceetvie.org",
+      "telephone": "+243 971 112 233",
+      "mot_de_passe": "chorale2026",
+      "role": "president_departement",
+      "statut": "actif",
+      "departements": [
+        "chorale"
+      ],
+      "notes_culte": ""
+    },
+    {
+      "id": 5,
+      "matricule": "GV-2026-004",
+      "nom_complet": "David Kasongo",
+      "email": "david@graceetvie.org",
+      "telephone": "+243 820 445 566",
+      "mot_de_passe": "111000",
+      "role": "president_departement",
+      "statut": "actif",
+      "departements": [
+        "jeunesse"
+      ],
+      "notes_culte": ""
+    },
+    {
+      "id": 1797268919895,
+      "matricule": "GV-2026-006",
+      "nom_complet": "eddie ndaya",
+      "email": "eddiendaya2@gmail.com",
+      "telephone": "+243898844227",
+      "mot_de_passe": "11112222",
+      "role": "membre",
+      "statut": "actif",
+      "departements": [
+        "jeunesse"
+      ],
+      "notes_culte": ""
+    },
+    {
+      "id": 1797269733709,
+      "matricule": "GV-2026-007",
+      "nom_complet": "eddie fataki",
+      "email": "eddienday@gmail.com",
+      "telephone": "GV-2026-000",
+      "mot_de_passe": "XwPNE2243b-jgZu",
+      "role": "membre",
+      "statut": "actif",
+      "departements": [],
+      "notes_culte": ""
+    },
+    {
+      "id": 1797269779143,
+      "matricule": "GV-2026-008",
+      "nom_complet": "elie kiomo",
+      "email": "eddienaya2@gmail.com",
+      "telephone": "+243898844220",
+      "mot_de_passe": "1234567ds",
+      "role": "membre",
+      "statut": "actif",
+      "departements": [
+        "protocole"
+      ],
+      "notes_culte": ""
+    },
+    {
+      "id": 1797269779144,
+      "matricule": "GV-2026-009",
+      "nom_complet": "JEAN-LUC",
+      "email": "jeanluc@gmail.com",
+      "telephone": "+243898844334",
+      "role": "membre",
+      "statut": "actif",
+      "mot_de_passe": "1234567890",
+      "departements": [
+        "intercession"
+      ],
+      "notes_culte": "je suis toucher par la meditation de ce matin"
+    }
+  ],
+  "rapports": [
+    {
+      "id": 2,
+      "departement": "jeunesse",
+      "auteur_matricule": "GV-2026-004",
+      "titre": "BONJOUR PAPA",
+      "contenu": "JSNDJKEDKEDJEDKEDKM",
+      "statut": "valide"
+    },
+    {
+      "id": 1,
+      "departement": "chorale",
+      "auteur_matricule": "GV-2026-003",
+      "titre": "Préparation des chants du culte",
+      "contenu": "Répétition terminée, équipe prête pour dimanche.",
+      "statut": "valide",
+      "date_creation": "2026-12-14T16:50:52.912Z"
+    }
+  ],
+  "finances": [
+    {
+      "id": 3,
+      "date": "14/12/2026",
+      "type": "entree",
+      "categorie": "DIME",
+      "departement": "Général",
+      "montant": 200,
+      "devise": "USD"
+    },
+    {
+      "id": 2,
+      "date": "14/12/2026",
+      "type": "sortie",
+      "categorie": "DOTATION CHORALE",
+      "departement": "Chorale",
+      "montant": 111,
+      "devise": "USD"
+    },
+    {
+      "id": 1,
+      "type": "entree",
+      "categorie": "Dîmes & Offrandes",
+      "departement": "Général",
+      "montant": 850,
+      "devise": "USD",
+      "date": "14/12/2026"
+    }
+  ],
+  "medias": [
+    {
+      "id": 4,
+      "titre": "CROINTRE A TOUT EGARS",
+      "predicateur": "LUISE",
+      "serie": "JEUNESSE",
+      "duree": "Replay",
+      "url": "https://vt.tiktok.com/ZSGLe4SkT/",
+      "est_direct": false,
+      "date": "14/12/2026"
+    },
+    {
+      "id": 1,
+      "titre": "Culte d'Action de Grâces — Direct Dominical",
+      "predicateur": "Pasteur Jean Mukendi",
+      "serie": "Direct",
+      "duree": "En cours",
+      "url": "https://www.youtube.com/watch?v=jfKfPfyJRdk",
+      "est_direct": true,
+      "date": "14/12/2026"
+    },
+    {
+      "id": 2,
+      "titre": "Marcher dans l'intégrité au quotidien",
+      "predicateur": "Pasteur Jean Mukendi",
+      "serie": "Fondations",
+      "duree": "48 min",
+      "url": "https://www.youtube.com/watch?v=jfKfPfyJRdk",
+      "est_direct": false,
+      "date": "07/12/2026"
+    },
+    {
+      "id": 3,
+      "titre": "Garder la paix au cœur des épreuves",
+      "predicateur": "Pasteure Sarah Kalonji",
+      "serie": "Espérance",
+      "duree": "41 min",
+      "url": "https://www.youtube.com/watch?v=jfKfPfyJRdk",
+      "est_direct": false,
+      "date": "30/11/2026"
+    }
+  ],
+  "resetRequests": [
+    {
+      "id": 1797283321736,
+      "matricule": "GV-2026-006",
+      "nom_complet": "eddie ndaya",
+      "contact": "eddiendaya2@gmail.com",
+      "statut": "traite",
+      "date_demande": "14/12/2026"
+    }
+  ]
+}

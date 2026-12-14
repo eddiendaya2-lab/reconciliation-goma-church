@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Communauté Grâce &amp; Vie — Accueil</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Barre supérieure de contrôle de maquette -->
+  <div class="mockup-bar" role="region" aria-label="Contrôles de maquette">
+    <span class="mockup-badge">Maquette Accueil — Communauté Grâce &amp; Vie</span>
+    <div class="view-toggle">
+      <button type="button" id="btn-ui" class="active">Vue Maquette UI</button>
+      <button type="button" id="btn-wireframe">Vue Wireframe</button>
+    </div>
+  </div>
+
+  <!-- Navigation principale -->
+  <header class="navbar" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-logo" aria-hidden="true">GV</span>
+        <span>
+          <strong>Grâce &amp; Vie</strong>
+          <small class="brand-sub">Communauté Chrétienne</small>
+        </span>
+      </a>
+
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+        ☰
+      </button>
+
+      <nav class="nav-links" id="nav-links" aria-label="Navigation principale">
+        <a href="#horaires">Cultes</a>
+        <a href="#predications">Prédications</a>
+        <a href="#evenements">Événements</a>
+        <a href="#priere">Prière</a>
+        <a href="#dons">Dons</a>
+        <button type="button" class="btn btn-outline btn-sm" id="theme-toggle-btn" aria-label="Basculer entre mode clair et mode sombre">
+          Mode sombre
+        </button>
+        <button type="button" class="btn btn-outline btn-sm" data-open-modal="login-modal">Connexion</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Section Héro -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="tag">Bienvenue à la maison</span>
+          <h1>Grandir ensemble dans la foi, l'espérance et l'amour.</h1>
+          <p>
+            Une communauté vivante où chacun trouve sa place : cultes inspirants,
+            groupes de partage, prière fraternelle et service au prochain.
+          </p>
+          <div class="hero-actions">
+            <a href="#horaires" class="btn btn-gold">Horaires des cultes</a>
+            <button type="button" class="btn btn-light" data-open-modal="prayer-modal">Demander une prière</button>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Prochain rendez-vous">
+          <div class="wire-box hero-visual">
+            <p class="hero-card-label">Dimanche prochain</p>
+            <h2>Culte d'Action de Grâces</h2>
+            <p class="hero-card-meta">09h00 — Salle Principale &amp; Diffusion en direct</p>
+            <hr class="divider" />
+            <p class="hero-card-quote">« Que la grâce et la paix vous soient multipliées. »</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Horaires des cultes -->
+    <section class="section" id="horaires">
+      <div class="container">
+        <div class="section-head">
+          <span class="tag">Rendez-vous hebdomadaires</span>
+          <h2>Horaires des cultes et rencontres</h2>
+          <p>Rejoins-nous en présentiel ou en famille tout au long de la semaine.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card wire-box">
+            <h3>Culte Dominical</h3>
+            <p class="time">Dimanche • 08h30 &amp; 10h30</p>
+            <p>Louange, intercession et partage de la Parole de Dieu pour toute la famille.</p>
+            <p class="place">Sanctuaire Central</p>
+          </article>
+
+          <article class="card wire-box">
+            <h3>Soirée de Prière</h3>
+            <p class="time">Mercredi • 17h30</p>
+            <p>Temps d'adoration, d'écoute et d'intercession pour la communauté et la nation.</p>
+            <p class="place">Salle de Prière</p>
+          </article>
+
+          <article class="card wire-box">
+            <h3>Jeunesse &amp; Groupes</h3>
+            <p class="time">Samedi • 15h00</p>
+            <p>Étude biblique pratique, mentorat et rencontres en groupes de maison.</p>
+            <p class="place">Espace Jeunesse / Quartiers</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Culte en direct & Médiathèque -->
+    <section class="section section-alt" id="predications">
+      <div class="container">
+        <div class="section-head">
+          <span class="tag">Culte en direct &amp; Médiathèque</span>
+          <h2>Suivre le culte en ligne &amp; revoir les prédications</h2>
+          <p>Suis la diffusion en direct ou retrouve l'ensemble des messages déjà publiés.</p>
+        </div>
+
+        <!-- Encart Culte en direct -->
+        <article class="card wire-box" id="live-stream-box">
+          <div class="live-stream-bar">
+            <div>
+              <span class="badge" id="live-status-badge">Culte en ligne</span>
+              <h3 id="live-stream-title">Culte Dominical en Direct</h3>
+              <p class="meta" id="live-stream-meta">Sanctuaire Central • Dimanche 08h30 &amp; 10h30</p>
+            </div>
+            <div class="live-stream-actions">
+              <button type="button" class="btn btn-gold" id="watch-live-btn">Regarder le direct ici</button>
+              <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline" id="open-live-external-link">Ouvrir sur YouTube</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Barre de recherche des vidéos publiées -->
+        <div class="media-filter-bar">
+          <input type="text" id="media-search-input" placeholder="Rechercher une prédication, un prédicateur ou une série..." />
+        </div>
+
+        <!-- Grille dynamique des prédications publiées -->
+        <div class="grid-3" id="sermons-grid">
+          <article class="card sermon-card wire-box">
+            <span class="badge">Série : Fondations</span>
+            <h3>Marcher dans l'intégrité au quotidien</h3>
+            <p class="meta">Pasteur Jean Mukendi • 48 min</p>
+            <div class="card-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-sermon="Marcher dans l'intégrité au quotidien">Écouter / Voir</button>
+            </div>
+          </article>
+
+          <article class="card sermon-card wire-box">
+            <span class="badge">Série : Espérance</span>
+            <h3>Garder la paix au cœur des épreuves</h3>
+            <p class="meta">Pasteure Sarah Kalonji • 41 min</p>
+            <div class="card-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-sermon="Garder la paix au cœur des épreuves">Écouter / Voir</button>
+            </div>
+          </article>
+
+          <article class="card sermon-card wire-box">
+            <span class="badge">Jeunesse</span>
+            <h3>Découvrir son appel et servir avec joie</h3>
+            <p class="meta">Frère David Kasongo • 36 min</p>
+            <div class="card-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-sermon="Découvrir son appel et servir avec joie">Écouter / Voir</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Événements à venir -->
+    <section class="section" id="evenements">
+      <div class="container">
+        <div class="section-head">
+          <span class="tag">Agenda communautaire</span>
+          <h2>Événements à venir</h2>
+          <p>Inscris-toi à l'avance pour faciliter l'organisation des places.</p>
+        </div>
+
+        <div class="event-list">
+          <article class="event-item wire-box">
+            <div class="event-date">
+              <strong>20</strong>
+              <span>DÉC</span>
+            </div>
+            <div class="event-info">
+              <h3>Séminaire Famille &amp; Foyers Solides</h3>
+              <p>Samedi 20 décembre • 09h00 à 14h00 • Grande Salle</p>
+            </div>
+            <button type="button" class="btn btn-outline event-register" data-event="Séminaire Famille & Foyers Solides">S'inscrire</button>
+          </article>
+
+          <article class="event-item wire-box">
+            <div class="event-date">
+              <strong>31</strong>
+              <span>DÉC</span>
+            </div>
+            <div class="event-info">
+              <h3>Veillée de Fin d'Année &amp; Action de Grâces</h3>
+              <p>Mercredi 31 décembre • 21h00 à 00h30 • Sanctuaire Central</p>
+            </div>
+            <button type="button" class="btn btn-outline event-register" data-event="Veillée de Fin d'Année & Action de Grâces">S'inscrire</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prière & Dons -->
+    <section class="section section-alt" id="priere">
+      <div class="container two-col">
+        <div class="card wire-box">
+          <span class="tag">Soutien spirituel</span>
+          <h2>Besoin de prière ?</h2>
+          <p>
+            Partage ton sujet de prière en toute confidentialité avec l'équipe pastorale
+            et les intercesseurs de la communauté.
+          </p>
+          <button type="button" class="btn btn-primary" data-open-modal="prayer-modal">Envoyer une requête</button>
+        </div>
+
+        <div class="card wire-box" id="dons">
+          <span class="tag">Générosité &amp; Soutien</span>
+          <h2>Dîmes, offrandes et projets</h2>
+          <p>
+            Soutiens le fonctionnement de l'église, les œuvres sociales et les
+            missions locales en toute transparence.
+          </p>
+          <button type="button" class="btn btn-gold" data-open-modal="giving-modal">Voir les modalités de don</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Retour vers le Portail Dashboard en fin de page -->
+    <section class="section portal-return-section" id="retour-portail">
+      <div class="container portal-return-box">
+        <div>
+          <span class="tag">Espaces &amp; Gestion</span>
+          <h2>Prêt à revenir au Portail Dashboard ?</h2>
+          <p>
+            Accède au portail principal pour choisir l'espace souhaité (Espace Membre,
+            Dashboard Département ou Collège Pastoral).
+          </p>
+        </div>
+        <div class="portal-return-actions">
+          <a href="espace.html?view=accueil" class="btn btn-gold" id="btn-back-portal">
+            Retour au Portail Dashboard
+          </a>
+          <a href="#top" class="btn btn-outline">Haut de page</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pied de page -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>Communauté Grâce &amp; Vie</strong>
+        <p>Avenue de la Paix, Quartier Himbi • Goma, RDC</p>
+        <p>Contact : +243 972 489 379 • eddiendaya2@gmail.com</p>
+      </div>
+      <div class="footer-links">
+        <a href="#horaires">Horaires</a>
+        <a href="#predications">Prédications</a>
+        <a href="#evenements">Événements</a>
+        <a href="#dons">Dons</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modale Connexion & Création de compte -->
+  <div class="modal-backdrop" id="login-modal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="login-title">
+      <button type="button" class="modal-close" data-close-modal aria-label="Fermer">&times;</button>
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab active" id="tab-login" role="tab" aria-selected="true">Connexion</button>
+        <button type="button" class="auth-tab" id="tab-register" role="tab" aria-selected="false">Créer un compte</button>
+      </div>
+
+      <!-- Onglet Connexion -->
+      <div id="panel-login">
+        <h3 id="login-title">Connexion à l'espace privé</h3>
+        <p class="modal-sub">Entre ton matricule (ex. : <code>GV-2026-001</code>) et ton mot de passe.</p>
+        <form id="login-form">
+          <label for="login-matricule">Matricule</label>
+          <input type="text" id="login-matricule" required placeholder="Ex. : GV-2026-001" />
+
+          <label for="login-password">Mot de passe</label>
+          <input type="password" id="login-password" autocomplete="current-password" required placeholder="••••••••" />
+
+          <button type="submit" class="btn btn-primary btn-block">Se connecter</button>
+        </form>
+        <p class="feedback" id="login-feedback"></p>
+      </div>
+
+      <!-- Onglet Création de compte / Demande de matricule -->
+      <div id="panel-register" class="hidden">
+        <h3>Créer un compte &amp; demander un matricule</h3>
+        <p class="modal-sub">
+          Renseigne tes informations : ton compte sera soumis pour validation et attribution de ton matricule.
+        </p>
+        <form id="register-form">
+          <label for="reg-name">Nom complet</label>
+          <input type="text" id="reg-name" required placeholder="Ex. : Grace Mukendi" />
+
+          <label for="reg-email">Adresse e-mail</label>
+          <input type="email" id="reg-email" required placeholder="exemple@domaine.com" />
+
+          <label for="reg-phone">Téléphone</label>
+          <input type="text" id="reg-phone" required placeholder="+243 970 000 000" />
+
+          <label for="reg-password">Choisir un mot de passe</label>
+          <input type="password" id="reg-password" autocomplete="new-password" required placeholder="Choisis un mot de passe" />
+
+          <button type="submit" class="btn btn-gold btn-block">Envoyer la demande de compte</button>
+        </form>
+        <p class="feedback" id="register-feedback"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale Demande de prière -->
+  <div class="modal-backdrop" id="prayer-modal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="prayer-title">
+      <button type="button" class="modal-close" data-close-modal aria-label="Fermer">&times;</button>
+      <h3 id="prayer-title">Demande de prière</h3>
+      <form id="prayer-form">
+        <label for="prayer-name">Nom (optionnel)</label>
+        <input type="text" id="prayer-name" placeholder="Anonyme ou ton prénom" />
+
+        <label for="prayer-subject">Votre sujet de prière</label>
+        <textarea id="prayer-subject" rows="4" required placeholder="Écris ici ton sujet de prière..."></textarea>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="prayer-private" checked />
+          <span>Garder cette demande confidentielle (équipe pastorale uniquement)</span>
+        </label>
+
+        <button type="submit" class="btn btn-primary btn-block">Transmettre la requête</button>
+      </form>
+      <p class="feedback" id="prayer-feedback"></p>
+    </div>
+  </div>
+
+  <!-- Modale Dons -->
+  <div class="modal-backdrop" id="giving-modal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="giving-title">
+      <button type="button" class="modal-close" data-close-modal aria-label="Fermer">&times;</button>
+      <h3 id="giving-title">Modalités de contribution</h3>
+      <p>Merci pour ton soutien à l'œuvre et aux actions sociales de la communauté.</p>
+      <ul class="giving-list">
+        <li><strong>Mobile Money (M-Pesa / Airtel Money) :</strong> +243 972 489 379 (Nom : Grâce &amp; Vie)</li>
+        <li><strong>Caisse / Secrétariat :</strong> Disponible à l'accueil après chaque culte</li>
+        <li><strong>Référence :</strong> Précise « Dîme », « Offrande » ou « Social »</li>
+      </ul>
+      <button type="button" class="btn btn-gold btn-block" data-close-modal>Fermer</button>
+    </div>
+  </div>
+
+  <!-- Modale Lecteur Vidéo (Direct & Replay) -->
+  <div class="modal-backdrop" id="media-player-modal" aria-hidden="true">
+    <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="media-player-title">
+      <button type="button" class="modal-close" data-close-modal aria-label="Fermer">&times;</button>
+      <span class="badge" id="media-player-series">Médiathèque</span>
+      <h3 id="media-player-title">Lecture vidéo</h3>
+      <p class="modal-sub" id="media-player-meta"></p>
+      <div id="media-player-embed" class="video-embed-box"></div>
+      <a href="#" target="_blank" rel="noopener noreferrer" id="media-player-external" class="btn btn-outline btn-block">
+        Ouvrir la vidéo dans un nouvel onglet
+      </a>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
